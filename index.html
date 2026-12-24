@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cadeau à déballer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--k:#0b0b0f;--y:#fcee0a;--c:#25e6f0;--m:#ff2a6d;--w:#f4f4ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--k);color:var(--w);font:500 17px/1.5 "Chakra Petch",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
+.in{max-width:1080px;margin:auto;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:48px;border:0;font-weight:700;padding:0 22px;clip-path:polygon(0 0,100% 0,100% 68%,calc(100% - 14px) 100%,0 100%)}
+:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="lab">
+<style>
+#lab h1{font-size:clamp(32px,6vw,52px)}
+#lab .top{padding-bottom:8px}#lab .top p{margin:10px 0 0;max-width:56ch}
+#sim{display:block;width:100%;max-width:1080px;margin:auto}
+.pb{background:var(--y);color:var(--k);clip-path:polygon(0 0,38% 0,calc(38% + 22px) 22px,100% 22px,100% 100%,0 100%)}
+.pb .in{padding-top:52px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 48px}
+.pb p{margin:0 0 12px;max-width:60ch}
+.data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:0}
+.data div{border-top:2px solid var(--k);padding:8px 0}.data dt{font-size:14px}.data dd{margin:0;font-weight:700;font-size:21px}
+form label{display:block;font-weight:700;font-size:21px;line-height:1.2;margin-bottom:12px}
+.row{display:flex;gap:10px;align-items:stretch}
+.fld{flex:1;display:flex;align-items:center;background:var(--k);color:var(--y);padding-right:14px}
+.fld input{width:100%;background:none;border:0;padding:10px 14px;font-size:26px;font-weight:700}
+#go{background:var(--m);color:#16000a}
+#msg{min-height:3em;margin:14px 0 6px!important;font-weight:700}
+#hint{background:none;border:0;clip-path:none;padding:0;text-decoration:underline;text-underline-offset:4px}
+#hints{margin:4px 0 0;padding-left:20px}#hints li{margin:6px 0}
+@media(max-width:700px){.pb .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="in top"><h1>Paquet verrouillé</h1><p>Il ne s'ouvre qu'en atteignant le portail. Entre les deux, un looping. À toi de régler le lanceur.</p></div>
+  <canvas id="sim" role="img" aria-label="Un ressort, une piste avec un looping et un portail à droite"></canvas>
+  <section class="pb"><div class="in">
+    <div>
+      <p>Le paquet, assimilé à un point matériel, est posé contre un ressort comprimé d'une longueur x. On le lâche : il quitte le ressort, glisse sans frottement et entre dans le looping par le bas. Rien ne le retient à la piste.</p>
+      <dl class="data">
+        <div><dt>Masse du paquet</dt><dd>m = 500 g</dd></div><div><dt>Raideur du ressort</dt><dd>k = 400 N/m</dd></div>
+        <div><dt>Rayon du looping</dt><dd>R = 80 cm</dd></div><div><dt>Pesanteur</dt><dd>g = 9,81 m/s²</dd></div>
+      </dl>
+    </div>
+    <form id="f">
+      <label for="x">Quelle compression minimale x faut-il pour franchir le looping sans décoller ?</label>
+      <div class="row"><div class="fld"><input id="x" inputmode="decimal" autocomplete="off" placeholder="0,0"><span>cm</span></div><button id="go">Lancer</button></div>
+      <p id="msg" aria-live="polite">Au dixième de centimètre près. Essais illimités.</p>
+      <button type="button" id="hint">Demander un indice</button>
+      <ol id="hints"></ol>
+    </form>
+  </div></section>
+</main>
+
+<main id="gift" hidden>
+<style>
+#hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+#cap{position:absolute;left:0;right:0;bottom:0;padding:0 max(5vw,18px) 5vh;text-align:center;opacity:0;transform:translateY(24px);transition:1s}
+#cap.on{opacity:1;transform:none}
+#cap h1{font-size:clamp(30px,5vw,48px)}#cap p{margin:10px auto 0;max-width:46ch;font-size:18px}
+.how{background:var(--y);color:var(--k)}
+h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:26px}
+.how ol{margin:0;padding:0;list-style:none;display:grid;gap:22px}.how li{border-top:3px solid var(--k);padding-top:12px}
+.how h3{font-size:22px;margin-bottom:4px}.how p{margin:0 0 8px}.how a{color:inherit}
+.cmd{display:flex;align-items:center;gap:10px;background:var(--k);color:var(--y);padding:8px 8px 8px 14px;margin:4px 0 12px;max-width:680px}
+.cmd code{flex:1;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}.cmd button{background:var(--c);color:var(--k);padding:0 16px}
+.idea p{font-size:clamp(18px,2.6vw,23px);margin:0;padding:16px 0;border-top:2px solid var(--c);max-width:50ch}
+.idea button{background:var(--m);color:#16000a;margin-top:18px}
+</style>
+  <section id="hero"><canvas id="fx" aria-hidden="true"></canvas>
+    <div id="cap"><h1 id="t" tabindex="-1" style="outline:0">Joyeux Noël ! Claude Code est à toi.</h1><p>Un abonnement Claude Pro, avec l'agent qui lit, écrit et teste ton code dans ton terminal. Même tes simulations de méca.</p></div></section>
+  <section class="how"><div class="in"><h2>Pour l'activer</h2><ol>
+    <li><h3>Crée ton compte</h3><p>Sur <a href="https://claude.ai">claude.ai</a>, ou connecte-toi si tu en as déjà un.</p></li>
+    <li><h3>On prend l'abonnement ensemble</h3><p>Viens me voir avec ton ordi : tu choisis Claude Pro, et c'est moi qui paie.</p></li>
+    <li><h3>Installe Claude Code</h3><p>macOS, Linux ou WSL, dans un terminal</p><div class="cmd"><code>curl -fsSL https://claude.ai/install.sh | bash</code><button>Copier</button></div><p>Windows, dans PowerShell</p><div class="cmd"><code>irm https://claude.ai/install.ps1 | iex</code><button>Copier</button></div></li>
+    <li><h3>Lance-le dans un dossier de projet</h3><div class="cmd"><code>claude</code><button>Copier</button></div></li>
+  </ol></div></section>
+  <section class="idea"><div class="in"><h2>Trois premières choses à lui demander</h2>
+    <p>« Simule un pendule double en Python et anime la trajectoire. »</p>
+    <p>« Trace l'effort tranchant et le moment fléchissant de cette poutre. »</p>
+    <p>« Refais le looping de mon cadeau, mais avec des frottements. »</p>
+    <button id="again">Rejouer l'ouverture</button></div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const Y='#fcee0a',C='#25e6f0',M='#ff2a6d',K='#0b0b0f',F='"Chakra Petch",sans-serif';
+const m=.5,k=400,R=.8,g=9.81,XM=Math.sqrt(5*m*g*R/k),X0=.95,L=2.45,XP=4.75,WW=5.2,HH=2.15;
+// ---- son
+let ac;
+function snd(f0,f1,d,type='sawtooth',v=.06,at=0){if(!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),a=ac.createGain(),l=ac.createBiquadFilter();l.type='lowpass';l.frequency.value=1800;o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(v,t+.03);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(l).connect(a).connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+// ---- simulation
+const cv=$('sim'),q=cv.getContext('2d');let S=1,OX=0,OY=0,s={st:'idle',x:X0,y:0,v:0,a:0,x0:0},trail=[],tent=0,busy=false;
+function size(){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth;S=w/WW;const h=HH*S+28;cv.style.height=h+'px';cv.width=w*d;cv.height=h*d;q.setTransform(d,0,0,d,0,0);OY=h-26;draw()}
+const px=x=>x*S,py=y=>OY-y*S;
+function draw(){
+  const w=cv.clientWidth,h=OY+26,b=.1*S;q.clearRect(0,0,w,h);
+  q.strokeStyle='#23232c';q.lineWidth=1;q.beginPath();for(let i=0;i<=WW*2;i++){q.moveTo(i*S/2,0);q.lineTo(i*S/2,h)}for(let j=0;j<=HH*2;j++){q.moveTo(0,py(j/2));q.lineTo(w,py(j/2))}q.stroke();
+  // piste
+  q.strokeStyle=Y;q.lineWidth=Math.max(3,S*.035);q.beginPath();q.moveTo(0,py(0));q.lineTo(w,py(0));q.stroke();
+  q.beginPath();q.arc(px(L),py(R),R*S,0,7);q.stroke();
+  // R
+  q.strokeStyle=q.fillStyle=C;q.lineWidth=1.5;q.beginPath();q.moveTo(px(L),py(R));q.lineTo(px(L)+R*S*.8,py(R)-R*S*.6);q.stroke();
+  q.font='700 '+Math.max(14,S*.13)+'px '+F;q.fillText('R',px(L)+R*S*.3,py(R)-R*S*.36);
+  // ressort
+  const e=s.st==='idle'||s.st==='spring'?s.x:X0;q.strokeStyle=C;q.lineWidth=Math.max(2,S*.02);q.beginPath();const a0=px(.12),a1=px(e-.1),n=16;q.moveTo(a0,py(.1));for(let i=1;i<n;i++)q.lineTo(a0+(a1-a0)*i/n,py(.1)+(i%2?-1:1)*b*.7);q.lineTo(a1,py(.1));q.stroke();q.fillStyle=C;q.fillRect(px(.04),py(.32),px(.08),px(.32));q.fillText('k',px(.45),py(.32));
+  // portail
+  for(let i=0;i<3;i++){q.strokeStyle=M;q.lineWidth=Math.max(2,S*.03)-i*.6;q.beginPath();q.ellipse(px(XP),py(.42),(.17-.045*i)*S,(.42-.09*i)*S,0,0,7);q.stroke()}
+  // trace + paquet
+  trail.forEach((p,i)=>{q.globalAlpha=i/trail.length*.6;q.fillStyle=i%2?M:C;q.fillRect(px(p[0])-b*.5,py(p[1])-b*.5,b,b)});q.globalAlpha=1;
+  if(s.st!=='gone'){q.save();q.translate(px(s.x),py(s.y));q.rotate(-s.a);q.translate(0,-b);q.fillStyle=M;q.fillRect(-b,-b,2*b,2*b);q.fillStyle=Y;q.fillRect(-b*.25,-b,b*.5,2*b);q.fillRect(-b,-b*.25,2*b,b*.5);q.restore();
+    q.fillStyle=K;q.restore}
+  if(s.st!=='idle'&&s.st!=='gone'){q.fillStyle=Y;q.fillText('v = '+Math.abs(s.v).toFixed(1).replace('.',',')+' m/s',12,24)}
+}
+function run(x){return new Promise(done=>{
+  const w0=Math.sqrt(k/m),v0=x*w0;s={st:'spring',x:X0-x,y:0,v:0,a:0};trail=[];let T=0,vx=0,vy=0,turn=false,last;
+  const step=d=>{T+=d;
+    if(s.st==='spring'){const ph=Math.min(w0*T,Math.PI/2);s.x=X0-x*Math.cos(ph);s.v=v0*Math.sin(ph);if(ph>=Math.PI/2)s.st='flat'}
+    else if(s.st==='flat'){s.x+=v0*d;s.v=v0;if(!turn&&s.x>=L){s.x=L;s.st='loop'}if(s.x>=XP){s.st='gone';return'end'}}
+    else if(s.st==='loop'){let v2=v0*v0-2*g*R*(1-Math.cos(s.a));
+      if(v2<=1e-4&&!s.b)s.b=1;const v=Math.sqrt(Math.max(v2,1e-3));s.v=v;s.a+=(s.b?-1:1)*v/R*d;
+      s.x=L+R*Math.sin(s.a);s.y=R*(1-Math.cos(s.a));
+      if(s.b&&s.a<=0){s.a=s.y=0;s.x=L;s.st='back'}
+      else if(s.a>=2*Math.PI){s.a=s.y=0;s.x=L;turn=true;s.st='flat'}
+      else if(!s.b&&v*v/R+g*Math.cos(s.a)<0){vx=v*Math.cos(s.a);vy=v*Math.sin(s.a);s.st='fly'}}
+    else if(s.st==='back'){s.x-=v0*d;s.v=v0;if(s.x<=X0){s.x=X0;return'back'}}
+    else if(s.st==='fly'){vy-=g*d;s.x+=vx*d;s.y+=vy*d;s.a+=5*d;s.v=Math.hypot(vx,vy);const dx=s.x-L,dy=s.y-R,r=Math.hypot(dx,dy);
+      if(s.y<=.02||(r>=R&&dx*vx+dy*vy>0&&dy<-.3)){s.y=Math.max(0,s.y);return'fall'}
+      if(r>R){s.x=L+dx/r*R;s.y=R+dy/r*R}}};
+  const loop=t=>{const dt=Math.min(.04,(t-(last??t))/1000)*(calm?3:.42);last=t;let e;for(let i=0;i<20&&!e;i++)e=step(dt/20);trail.push([s.x,s.y+.1]);if(trail.length>26)trail.shift();draw();e?done(e):requestAnimationFrame(loop)};
+  snd(90,700,.5);requestAnimationFrame(loop)})}
+const hs=['Lâche le ressort : toute son énergie élastique devient de l\'énergie cinétique, ½ k x² = ½ m v₀².','Au sommet, à la limite du décollage, la réaction de la piste s\'annule. Le poids seul courbe la trajectoire : m v² / R = m g.','Le sommet est à 2R du sol. Conserve l\'énergie : ½ k x² = ½ m g R + 2 m g R.','Donc x = √(5 m g R / k). Attention aux unités : kg, m, et la réponse en cm.'];let hn=0;
+$('hint').onclick=()=>{const li=document.createElement('li');li.textContent=hs[hn++];$('hints').append(li);if(hn>=hs.length)$('hint').hidden=true;else $('hint').textContent='Encore un indice'};
+$('f').onsubmit=async ev=>{ev.preventDefault();if(busy)return;
+  const v=parseFloat($('x').value.replace(',','.')),say=t=>$('msg').textContent=t;
+  if(!(v>0))return say('Entre une longueur en centimètres.');
+  if(v<1)return say('Tu as l\'air de répondre en mètres. Convertis en centimètres.');
+  if(v>60)return say('Le ressort n\'est pas si long. Vise plus petit.');
+  try{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume()}catch{}
+  busy=true;$('go').disabled=true;$('x').blur();cv.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});say('Lancement…');
+  const ok=v>=22&&v<=22.45,e=await run(ok?Math.max(v/100,XM+.0003):v/100);
+  if(ok){say('Portail atteint. x = √(5 m g R / k) ≈ 22,1 cm.');setTimeout(()=>{busy=false;$('go').disabled=false;reveal()},calm?900:1100);snd(300,1200,.5,'square',.03);return}
+  busy=false;$('go').disabled=false;snd(160,50,.4);
+  if(e==='back')say('Pas assez d\'élan : le paquet redescend avant la mi-hauteur.');
+  else if(e==='fall')say('Le paquet décolle de la piste avant le sommet. Il faut plus de vitesse.');
+  else say('Il passe, mais tu gaspilles de l\'énergie. Le portail exige la compression minimale.');
+  setTimeout(()=>{if(!busy){s={st:'idle',x:X0,y:0,v:0,a:0};trail=[];draw()}},1500)};
+new ResizeObserver(size).observe(cv);document.fonts?.ready.then(size);
+// ---- révélation
+const fx=$('fx'),c=fx.getContext('2d');let W,H,P=[],B=[],st=[],t0=0,raf=0,seen=true,mx=-999,my=-999;
+function build(){
+  const d=Math.min(devicePixelRatio||1,2);W=fx.clientWidth;H=fx.clientHeight;fx.width=W*d;fx.height=H*d;c.setTransform(d,0,0,d,0,0);
+  const o=document.createElement('canvas');o.width=W;o.height=H;const z=o.getContext('2d',{willReadFrequently:true}),wide=W>760,ls=wide?['CLAUDE CODE']:['CLAUDE','CODE'];
+  let fs=100;z.font='700 100px '+F;fs=Math.min(H*.26,100*W*.88/Math.max(...ls.map(l=>z.measureText(l).width)));
+  z.font='700 '+fs+'px '+F;z.textAlign='center';z.textBaseline='middle';ls.forEach((l,i)=>z.fillText(l,W/2,H*.33+(i-(ls.length-1)/2)*fs*.95));
+  const im=z.getImageData(0,0,W,H).data,gp=Math.max(3,Math.round(fs/34));P=[];
+  for(let y=0;y<H;y+=gp)for(let x=0;x<W;x+=gp)if(im[(y*W+x)*4+3]>128){const a=Math.random()*6.3,r=Math.random();P.push({x:W/2,y:H*.4,vx:Math.cos(a)*(4+r*22),vy:Math.sin(a)*(4+r*22),tx:x,ty:y,s:gp*.82,c:r<.8?Y:r<.9?C:M})}
+  B=[];for(let l=0;l<2;l++)for(let x=-10;x<W;){const w=26+Math.random()*50,h=H*(l?.1:.2)+Math.random()*H*(l?.16:.24);B.push({x,w,h,l,k:Math.random()*99|0});x+=w+(l?6:0)}
+  st=Array.from({length:260},()=>({a:Math.random()*6.3,r:Math.random(),v:.4+Math.random(),c:[Y,C,M,'#fff'][Math.random()*4|0]}));
+}
+function frame(now){
+  raf=requestAnimationFrame(frame);if(!seen)return;const t=calm?99:(now-t0)/1000,cx=W/2,cy=H*.4,D=Math.hypot(W,H)*.6;
+  c.fillStyle=K;c.fillRect(0,0,W,H);
+  if(t<2.4){ // tunnel
+    const sp=.2+t*t*.5;for(const p of st){p.r+=p.v*sp*.03*(p.r+.15);if(p.r>1.1){p.r=.02;p.a=Math.random()*6.3}
+      const r0=p.r*p.r*D,r1=r0*(1+.12+sp*.3);c.strokeStyle=p.c;c.lineWidth=.6+p.r*3.5;c.beginPath();c.moveTo(cx+Math.cos(p.a)*r0,cy+Math.sin(p.a)*r0);c.lineTo(cx+Math.cos(p.a)*r1,cy+Math.sin(p.a)*r1);c.stroke()}
+    for(let i=0;i<7;i++){const r=((i/7+t*t*.35)%1)**2*D;c.strokeStyle=i%2?M:C;c.lineWidth=1+r*.012;c.beginPath();for(let j=0;j<=6;j++){const a=j*Math.PI/3+t*.7;c.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}c.stroke()}
+    const b=18+t*14;c.save();c.translate(cx,cy);c.rotate(t*t*2.2);c.fillStyle=M;c.fillRect(-b,-b,2*b,2*b);c.fillStyle=Y;c.fillRect(-b*.25,-b,b*.5,2*b);c.fillRect(-b,-b*.25,2*b,b*.5);c.restore();return}
+  const u=t-2.4,rise=calm?1:1-(1-Math.min(1,u/1.8))**3;
+  // soleil + ville
+  const sr=Math.min(W,H)*.3,sy=H*.62+(1-rise)*H*.4;c.fillStyle=M;c.beginPath();c.arc(cx,sy,sr,0,7);c.fill();c.fillStyle=K;for(let i=0;i<7;i++)c.fillRect(cx-sr,sy-sr*.1+i*sr*.17,2*sr,2+i*1.7);
+  for(const b of B){const y=H-b.h*rise;c.fillStyle=b.l?'#08080b':'#1b1a2b';c.fillRect(b.x,y,b.w,b.h);if(b.k%4===0)c.fillRect(b.x+b.w/2-1,y-18,2,18);
+    if(b.l){for(let j=0;j<b.h/11-1;j++)for(let i=0;i<b.w/9-1;i++)if((b.k+i*13+j*29)%7===0){c.fillStyle=(b.k+j)%3?C:Y;c.globalAlpha=.75;c.fillRect(b.x+5+i*9,y+7+j*11,4,4)}c.globalAlpha=1}}
+  const gr=c.createLinearGradient(0,H*.55,0,H*.8);gr.addColorStop(0,'#0b0b0f00');gr.addColorStop(1,'#0b0b0fee');c.fillStyle=gr;c.fillRect(0,H*.55,W,H*.45);
+  // onde de choc
+  if(u<1.3&&!calm)for(let i=0;i<3;i++){const r=(u-i*.12)*D*1.3;if(r>0){c.strokeStyle=[Y,C,M][i];c.globalAlpha=Math.max(0,1-u/1.3);c.lineWidth=14-i*4;c.beginPath();c.arc(cx,cy,r,0,7);c.stroke()}}c.globalAlpha=1;
+  // particules
+  const gl=!calm&&u>3&&(u%4)<.16,pull=u<.55?0:.055;
+  for(const p of P){if(calm){p.x=p.tx;p.y=p.ty}else{p.vx+=(p.tx-p.x)*pull;p.vy+=(p.ty-p.y)*pull;const dx=p.x-mx,dy=p.y-my,q2=dx*dx+dy*dy;if(q2<4900){const f=5/Math.sqrt(q2+1);p.vx+=dx*f*.5;p.vy+=dy*f*.5}const f=pull?.8:.95;p.vx*=f;p.vy*=f;p.x+=p.vx;p.y+=p.vy}
+    const o=gl&&((p.ty/14|0)%3===0)?12:0;c.fillStyle=o?C:p.c;c.fillRect(p.x+o,p.y,p.s,p.s)}
+  if(u>2.2&&!$('cap').classList.contains('on')){$('cap').classList.add('on');$('t').focus({preventScroll:true});document.body.style.overflow=''}
+}
+async function reveal(){$('lab').hidden=true;$('gift').hidden=false;$('cap').classList.remove('on');scrollTo(0,0);document.body.style.overflow='hidden';try{await document.fonts.load('700 80px "Chakra Petch"')}catch{}
+  build();cancelAnimationFrame(raf);t0=performance.now();raf=requestAnimationFrame(frame);
+  if(!calm){snd(60,900,2.4,'sawtooth',.05);snd(120,30,1.2,'sine',.25,2.4);[220,277,330,440,554].forEach((f,i)=>snd(f,f,3.2,'triangle',.05,2.9+i*.11))}}
+$('again').onclick=reveal;
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe($('hero'));
+let rw=0;addEventListener('resize',()=>{if(!$('gift').hidden&&innerWidth!==rw){rw=innerWidth;build()}});
+const hv=e=>{const r=fx.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};$('hero').addEventListener('pointermove',hv);$('hero').addEventListener('pointerdown',hv);for(const n of['pointerleave','pointerup','pointercancel'])$('hero').addEventListener(n,()=>mx=my=-999);
+document.querySelectorAll('.cmd button').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copié'}catch{b.textContent='À la main'}setTimeout(()=>b.textContent='Copier',1800)});
+}
+</script>
+</body>
+</html>
